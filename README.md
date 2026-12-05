@@ -22,6 +22,19 @@ Comment le trafic évolue-t-il sur trois axes parisiens (rue Lecourbe, avenue Fo
 
 ![Diagramme fondamental : débit en fonction du taux d'occupation](images/diagramme_fondamental.png)
 
+## Extension : la pluie fait-elle monter l'occupation à la pointe du soir ?
+
+Le notebook `analyse_meteo_trafic.ipynb` croise les comptages avec la météo horaire d'Open-Meteo pour Paris.
+
+**Question** : en jours ouvrés, de 17 h à 20 h, de combien de points le taux d'occupation change-t-il pendant les heures de pluie par rapport aux heures sèches ? L'hypothèse de départ est qu'il augmente, parce que l'on roule plus lentement sur chaussée mouillée.
+
+**Résultat : l'hypothèse n'est pas confirmée.**
+
+- À tronçon, heure et mois égaux, l'occupation est plus élevée d'environ 1 point sous la pluie : +0,98 point sur la rue Lecourbe, +0,88 sur l'avenue Foch, +1,14 sur l'avenue Daumesnil.
+- Cet écart n'est pas robuste. Son intervalle de confiance à 95 %, calculé par bootstrap sur les jours, contient zéro sur les trois axes. Il diminue quand on tient compte de la température, et il disparaît quand on compare à semaine égale.
+- Il vient surtout du calendrier. En août, toutes les pluies de la pointe du soir tombent après le 18, au retour des congés, alors que les heures sèches comprennent le début du mois, où l'occupation est la plus basse.
+- L'analyse ne repose que sur 31 jours de pluie à la pointe du soir, surtout des pluies faibles (0,4 mm par heure en médiane), et sur une seule série météo pour tout Paris.
+
 ## Les données
 
 Les données proviennent du jeu « Comptages routiers permanents » de la Ville de Paris, importé via l'API Open Data : des boucles dans la chaussée mesurent, heure par heure et tronçon par tronçon, le débit (`q`, véhicules par heure) et le taux d'occupation (`k`, en %).
@@ -69,6 +82,8 @@ pip install -r requirements.txt
 
 Puis exécuter le notebook `projet_data.ipynb` de haut en bas : il télécharge les données dans `data/` à la première exécution (1 à 3 minutes) et enregistre les graphiques dans `images/`.
 
+Pour l'analyse complémentaire de la météo, exécuter ensuite `analyse_meteo_trafic.ipynb` depuis la racine du dépôt. À la première exécution, ce notebook récupère les données horaires d'Open-Meteo et les conserve dans `data/meteo_paris.csv` (dossier ignoré par Git).
+
 ## Utilisation de l'IA
 
 **Outil utilisé** : Claude Code (Anthropic), dans VS Code.
@@ -77,6 +92,7 @@ Puis exécuter le notebook `projet_data.ipynb` de haut en bas : il télécharge 
 
 - Jalon M1 : un accompagnement dans l'écriture du code et la correction d'erreurs.
 - Jalons M2, M3 et 4 : l'IA a écrit le code et les commentaires de ces parties du notebook à partir du sujet et de la grille d'évaluation, puis relu l'ensemble du notebook par rapport à la grille.
+- Extension portfolio météo : l'IA a écrit le code et les interprétations de `analyse_meteo_trafic.ipynb` à partir de ma proposition et du retour de l'enseignante (question resserrée sur la pluie, la pointe du soir des jours ouvrés et l'écart d'occupation).
 - README : rédigé par l'IA à partir des résultats du notebook.
 
 **Ce que j'ai décidé et modifié** :
